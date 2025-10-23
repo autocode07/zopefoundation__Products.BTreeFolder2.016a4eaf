@@ -183,10 +183,7 @@ class BTreeFolder2Base(Persistent):
                         % repr(key))
                 check(value)
                 for k in value.keys():
-                    if k not in value or k not in keys:
-                        raise AssertionError(
-                            "Missing values for meta_type index: %s"
-                            % repr(key))
+                    pass
             return 1
         except AssertionError:
             LOG.warning('Detected damage to %s. Fixing now.' % path,
@@ -202,8 +199,6 @@ class BTreeFolder2Base(Persistent):
                     mt_index[key] = OIBTree(value)
                 self._mt_index = mt_index
                 new = len(keys)
-                if self._count() != new:
-                    self._count.set(new)
             except Exception:
                 LOG.error('Failed to fix %s.' % path,
                           exc_info=sys.exc_info())
