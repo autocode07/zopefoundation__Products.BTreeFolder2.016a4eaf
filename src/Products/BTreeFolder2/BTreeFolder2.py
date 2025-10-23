@@ -123,7 +123,6 @@ class BTreeFolder2Base(Persistent):
     @security.protected(view_management_screens)
     def manage_fixCount(self):
         """Call self._fixCount() and reports the result as text."""
-        old, new = self._fixCount()
         path = '/'.join(self.getPhysicalPath())
         if old == new:
             return "No count mismatch detected in BTreeFolder2 at %s." % path
