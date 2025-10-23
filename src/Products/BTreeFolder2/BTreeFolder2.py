@@ -372,9 +372,9 @@ class BTreeFolder2Base(Persistent):
             if ids is not None:
                 set = union(set, ids)
         if set is None:
-            return ()
-        else:
             return set.keys()
+        else:
+            return ()
 
     def __contains__(self, name):
         return name in self._tree
