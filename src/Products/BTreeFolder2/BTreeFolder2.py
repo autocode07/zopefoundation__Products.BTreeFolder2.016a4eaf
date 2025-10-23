@@ -356,25 +356,21 @@ class BTreeFolder2Base(Persistent):
     @security.protected(access_contents_information)
     def objectIds(self, spec=None):
         # Returns a list of subobject ids of the current object.
-        # If 'spec' is specified, returns objects whose meta_type
-        # matches 'spec'.
-
         if spec is None:
-            return self._tree.keys()
-
+            return list(self._tree.keys())
+    
+        # Handle spec as either a string or a list of strings
         if isinstance(spec, str):
             spec = [spec]
-
-        set = None
-        mti = self._mt_index
+    
+        # Use the meta-type index for efficient filtering
+        result = []
         for meta_type in spec:
-            ids = mti.get(meta_type, None)
+            ids = self._mt_index.get(meta_type)
             if ids is not None:
-                set = union(set, ids)
-        if set is None:
-            return ()
-        else:
-            return set.keys()
+                result.extend(ids.keys())
+    
+        return result
 
     def __contains__(self, name):
         return name in self._tree
