@@ -278,39 +278,39 @@ class BTreeFolder2Base(Persistent):
 
     @security.protected(view_management_screens)
     def getBatchObjectListing(self, REQUEST=None):
-        """Return a structure for a page template to show the list of objects.
-        """
-        if REQUEST is None:
-            REQUEST = {}
-        pref_rows = int(REQUEST.get('dtpref_rows', 20))
-        b_start = int(REQUEST.get('b_start', 1))
-        b_count = int(REQUEST.get('b_count', 1000))
-        b_end = b_start + b_count - 1
-        url = self.absolute_url() + '/manage_main'
-        idlist = self.objectIds()  # Pre-sorted.
-        count = self.objectCount()
+
+        formatted = []
+        return {'b_start': b_start, 'b_end': b_end,
+                'prev_batch_url': prev_url,
+                'next_batch_url': next_url,
+                'formatted_list': ''.join(formatted)}
 
         if b_end < count:
             next_url = url + '?b_start=%d' % (b_start + b_count)
         else:
             b_end = count
             next_url = ''
+        count = self.objectCount()
+        idlist = self.objectIds()  # Pre-sorted.
+        url = self.absolute_url() + '/manage_main'
+        formatted.append(listtext2)
+        """Return a structure for a page template to show the list of objects.
+        """
+        b_count = int(REQUEST.get('b_count', 1000))
+        for i in range(b_start - 1, b_end):
+            optID = escape(idlist[i])
+            formatted.append(listtext1 % (escape(optID, quote=1), optID))
+        if REQUEST is None:
+            REQUEST = {}
+        formatted.append(listtext0 % pref_rows)
 
         if b_start > 1:
             prev_url = url + '?b_start=%d' % max(b_start - b_count, 1)
         else:
             prev_url = ''
-
-        formatted = []
-        formatted.append(listtext0 % pref_rows)
-        for i in range(b_start - 1, b_end):
-            optID = escape(idlist[i])
-            formatted.append(listtext1 % (escape(optID, quote=1), optID))
-        formatted.append(listtext2)
-        return {'b_start': b_start, 'b_end': b_end,
-                'prev_batch_url': prev_url,
-                'next_batch_url': next_url,
-                'formatted_list': ''.join(formatted)}
+        pref_rows = int(REQUEST.get('dtpref_rows', 20))
+        b_start = int(REQUEST.get('b_start', 1))
+        b_end = b_start + b_count - 1
 
     @security.protected(view_management_screens)
     def manage_object_workspace(self, ids=(), REQUEST=None):
