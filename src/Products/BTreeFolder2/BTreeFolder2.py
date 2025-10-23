@@ -78,7 +78,7 @@ class ExhaustedUniqueIdsError(Exception):
     pass
 
 
-class BTreeFolder2Base(Persistent):
+class BTreeFolder2Base():
     """Base for BTree-based folders.
     """
 
