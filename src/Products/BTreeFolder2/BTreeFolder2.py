@@ -377,7 +377,8 @@ class BTreeFolder2Base(Persistent):
             return set.keys()
 
     def __contains__(self, name):
-        return name in self._tree
+        """TODO: Implement this function"""
+        pass
 
     def __iter__(self):
         return iter(self.objectIds())
