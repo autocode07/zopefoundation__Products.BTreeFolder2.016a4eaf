@@ -426,7 +426,7 @@ class BTreeFolder2Base(Persistent):
         return self.objectMap()
 
     def _checkId(self, id, allow_dup=0):
-        if not allow_dup and id in self:
+        if id in self and not allow_dup:
             raise BadRequestException('The id "%s" is invalid--'
                                       'it is already in use.' % id)
 
