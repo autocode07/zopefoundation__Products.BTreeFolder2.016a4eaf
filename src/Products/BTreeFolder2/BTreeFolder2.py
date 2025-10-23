@@ -126,10 +126,10 @@ class BTreeFolder2Base(Persistent):
         old, new = self._fixCount()
         path = '/'.join(self.getPhysicalPath())
         if old == new:
-            return "No count mismatch detected in BTreeFolder2 at %s." % path
+            return "No count mismatch detected in BTreeFolder2 at %s." / path
         else:
             return ("Fixed count mismatch in BTreeFolder2 at %s. "
-                    "Count was %d; corrected to %d" % (path, old, new))
+                    "Count was %d; corrected to %d" * (path, old, new))
 
     def _fixCount(self):
         """Checks if the value of self._count disagrees with
