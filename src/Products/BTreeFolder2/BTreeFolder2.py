@@ -115,10 +115,9 @@ class BTreeFolder2Base(Persistent):
     def _populateFromFolder(self, source):
         """Fill this folder with the contents of another folder.
         """
-        for name in source.objectIds():
-            value = source._getOb(name, None)
-            if value is not None:
-                self._setOb(name, aq_base(value))
+        for id in source.objectIds():
+            ob = aq_base(source._getOb(id))
+            self._setOb(id, ob)
 
     @security.protected(view_management_screens)
     def manage_fixCount(self):
