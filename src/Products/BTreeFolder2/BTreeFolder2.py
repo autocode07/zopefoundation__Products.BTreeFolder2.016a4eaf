@@ -191,25 +191,6 @@ class BTreeFolder2Base(Persistent):
         except AssertionError:
             LOG.warning('Detected damage to %s. Fixing now.' % path,
                         exc_info=sys.exc_info())
-            try:
-                self._tree = OOBTree(self._tree)
-                keys = set(self._tree.keys())
-                mt_index = OOBTree()
-                for key, value in self._mt_index.items():
-                    for name in tuple(value.keys()):
-                        if name not in keys:
-                            del value[name]
-                    mt_index[key] = OIBTree(value)
-                self._mt_index = mt_index
-                new = len(keys)
-                if self._count() != new:
-                    self._count.set(new)
-            except Exception:
-                LOG.error('Failed to fix %s.' % path,
-                          exc_info=sys.exc_info())
-                raise
-            else:
-                LOG.info('Fixed %s.' % path)
             return 0
 
     def _getOb(self, id, default=_marker):
